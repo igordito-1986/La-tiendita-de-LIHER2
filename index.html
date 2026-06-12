@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas Vanilla App | Gestión Patrimonial</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="modal-inicial" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>Configuración de Caja</h2>
+            <p>Para iniciar el periodo actual, configure el saldo inicial de caja disponible.</p>
+            <form id="form-inicial">
+                <div class="form-group">
+                    <label for="saldo-inicial-input">Monto Inicial ($)</label>
+                    <input type="number" id="saldo-inicial-input" step="0.01" min="0.01" placeholder="0.00" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Establecer Capital</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        
+        <header class="main-header">
+            <div class="brand">
+                <span class="logo-icon">$$</span>
+                <h1>Vanilla<span class="accent-text">Finance</span></h1>
+            </div>
+            <div class="period-selector">
+                <span id="current-month-badge" class="badge">Periodo: --</span>
+                <button id="btn-cierre-mes" class="btn btn-secondary btn-sm">Cierre de Mes</button>
+            </div>
+        </header>
+
+        <section class="summary-panel" aria-label="Resumen Financiero">
+            <div class="card card-balance">
+                <h3>Saldo Disponible</h3>
+                <p id="txt-saldo-actual" class="amount positive">$0.00</p>
+            </div>
+            <div class="card card-income">
+                <h3>Total Ingresos</h3>
+                <p id="txt-total-ingresos" class="amount-sub">$0.00</p>
+            </div>
+            <div class="card card-expense">
+                <h3>Total Gastos</h3>
+                <p id="txt-total-gastos" class="amount-sub">$0.00</p>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <section class="card form-section" aria-labelledby="form-title">
+                <h2 id="form-title">Nueva Transacción</h2>
+                <form id="form-transaccion">
+                    <div class="form-group">
+                        <label for="tx-fecha">Fecha</label>
+                        <input type="date" id="tx-fecha" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tx-tipo">Tipo de Flujo</label>
+                        <select id="tx-tipo" required>
+                            <option value="ingreso">Ingreso (+)</option>
+                            <option value="gasto" selected>Gasto (-)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tx-categoria">Categoría</label>
+                        <select id="tx-categoria" required>
+                            <option value="Vivienda">Vivienda</option>
+                            <option value="Alimentación">Alimentación</option>
+                            <option value="Ocio">Ocio</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Servicios">Servicios</option>
+                            <option value="Nómina">Nómina</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tx-monto">Monto Numérico</label>
+                        <input type="number" id="tx-monto" step="0.01" min="0.01" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tx-descripcion">Descripción <span class="optional">(Opcional)</span></label>
+                        <input type="text" id="tx-descripcion" placeholder="Ej. Compra supermercado" maxlength="100">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full">Asentar Registro</button>
+                </form>
+            </section>
+
+            <section class="card history-section" aria-labelledby="history-title">
+                <h2 id="history-title">Historial del Mes</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Detalle / Categoría</th>
+                                <th class="text-right">Monto</th>
+                                <th class="text-center">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-transacciones">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <p>Seguridad de datos absoluta: Almacenamiento local privado.</p>
+            <div class="portability-tools">
+                <button id="btn-export" class="btn btn-text btn-sm">↳ Exportar Respaldo JSON</button>
+                <label for="input-import" class="btn btn-text btn-sm label-import">
+                    ↱ Importar Datos
+                    <input type="file" id="input-import" accept=".json" class="hidden">
+                </label>
+            </div>
+        </footer>
+    </div>
+
+    <template id="template-row">
+        <tr class="tx-row">
+            <td class="cell-date font-mono"></td>
+            <td class="cell-details">
+                <div class="tx-desc font-semibold"></div>
+                <div class="tx-cat subtext"></div>
+            </td>
+            <td class="cell-amount text-right font-mono font-semibold"></td>
+            <td class="cell-actions text-center">
+                <button class="btn-delete" aria-label="Eliminar transacción">✕</button>
+            </td>
+        </tr>
+    </template>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
